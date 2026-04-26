@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+title: "Gandalf Replication Package"
+message: >-
+  If you use this package, please cite both the associated manuscript and
+  this software artifact.
+type: software
+authors:
+  - family-names: Candido
+    given-names: Adriano
+repository-code: "https://github.com/adriano-candido/gandalf-replication-package"
+abstract: >-
+  Replication package for an empirical study on developer perceptions of
+  Gandalf, an LLM-based automated code-review agent that operates on GitHub
+  pull requests. Includes the analytical pipeline (scripts), aggregated
+  quantitative artifacts (tables, figures, Cronbach's alpha) and thematic
+  codes assigned to the open-ended responses, sufficient to reproduce every
+  quantitative claim and every figure reported in the manuscript.
+keywords:
+  - empirical software engineering
+  - code review
+  - large language models
+  - technology acceptance model
+  - trust in AI
+  - replication package
+license: MIT

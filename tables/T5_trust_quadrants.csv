@@ -1,0 +1,5 @@
+trust_q5_1,validation_q5_3,label,n
+high (4-5),high (4-5),calibrated trust,8
+high (4-5),low (1-3),blind trust,5
+low (1-3),high (4-5),defensive distrust,4
+low (1-3),low (1-3),disengagement,0

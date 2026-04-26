@@ -1,0 +1,6 @@
+construct,label,k_items,alpha
+PEOU,Perceived Ease of Use,4,0.586
+PU,Perceived Usefulness,5,0.921
+Trust,Trust,3,0.794
+BI,Behavioral Intention,3,0.963
+ArchImpact,Architectural Impact,4,0.876

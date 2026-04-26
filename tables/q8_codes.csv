@@ -1,0 +1,86 @@
+respondent_id,question,codes,translation_en
+1,q8_1,unseen-issue-detection,"Some points that may visually go unnoticed by humans are highlighted by Gandalf, helping reduce problems that could occur."
+2,q8_1,unseen-issue-detection;naming-quality;code-standardization,"Many suggestions about simple things that sometimes go unnoticed during development, such as variable naming, code repetition, and error messages."
+3,q8_1,unseen-issue-detection,Detecting flaws in validation of pointer-typed fields.
+4,q8_1,,(no answer provided)
+5,q8_1,cycle-acceleration;team-collaboration-support,"Fast identification of critical points during review, facilitating the team's gitflow."
+6,q8_1,team-collaboration-support;code-standardization;best-practice-reinforcement,"Improvement in the team members' own code reviews, improvement in code quality regarding performance, reduction of DRY violations."
+7,q8_1,unseen-issue-detection,It detects some errors that could go unnoticed.
+8,q8_1,cycle-acceleration;team-collaboration-support,"Fast review, improvement suggestions almost always well described, a debate facilitator among team members."
+9,q8_1,unseen-issue-detection;support-large-prs,"Catching small errors that, in PRs with more than 20 files, would hardly be noticed."
+10,q8_1,unseen-issue-detection;best-practice-reinforcement,"Surfaces problems that sometimes go unnoticed, presents code improvements, and reinforces good practices already used by the programmer."
+11,q8_1,team-collaboration-support,Additional suggestions beyond those the team produces manually.
+12,q8_1,unseen-issue-detection;support-large-prs,"The machine never gets tired of reading code, so it doesn't let small errors and inconsistencies slip through, things that human analyses miss due to fatigue, especially on large PRs."
+13,q8_1,naming-quality;code-standardization,"The main perceived benefits were identifying off-standard names, suggesting improvements to make them clearer and aligned with project conventions, and detecting repeated code snippets, encouraging reuse and cleaner organization."
+14,q8_1,unseen-issue-detection;cycle-acceleration,"Agility in identifying explicit cases (forgotten logs, logic contradictions, etc.)."
+15,q8_1,unseen-issue-detection;code-standardization,Points that went unnoticed by both the developer and the reviewer; helps keep the code clean and standardized.
+16,q8_1,unseen-issue-detection,Identification of errors that might not be caught by peer code reviewers.
+17,q8_1,unseen-issue-detection;cycle-acceleration,Speed in identifying flaws that sometimes went unnoticed by human reviewers.
+1,q8_2,context-blindness;business-rules-blindness,Some decisions made based on context and business rules can be misunderstood by Gandalf.
+2,q8_2,context-blindness,"It does not know the full application context, only the modified slice. In human review, the use case, context, and impact are evaluated more broadly."
+3,q8_2,unaware-of-utilities,It doesn't know which methods and functions already exist in the code so as to recommend their use; it could be more aware of the utils functions.
+4,q8_2,business-rules-blindness;architectural-blindness;unaware-of-utilities,"It does not know business rules, project architecture, the task context behind the PR, the project-wide 'utils' functions, the differences between layers; error handling is problematic and contextless; misinterpretation of non-null values across layers; suggestions are often nonsensical; lefthook + golangci-lint is far more effective than a contextless AI that frequently makes nonsensical suggestions and may lead less-experienced developers into mistakes."
+5,q8_2,context-blindness;false-positives,"The lack of context sometimes causes the tool to flag false positives, e.g., the use of keys in configuration files, which today is an internal pattern."
+6,q8_2,,I find the review fairly complete.
+7,q8_2,no-cross-pr-learning,It does not learn from its previous interactions (previous PRs).
+8,q8_2,over-rigidity;context-blindness,Sometimes unnecessary or overly strict remarks; occasional lack of context.
+9,q8_2,no-cross-pr-learning,It doesn't re-evaluate after you fix what it requested.
+10,q8_2,false-positives;context-blindness,"Sometimes it labels something as 'bad' that, in the feature's context, is actually necessary or not really bad as presented."
+11,q8_2,context-blindness;business-rules-blindness;architectural-blindness,Lack of context across the whole application/repository; it doesn't understand project configuration logic and makes imprecise suggestions due to missing business-rules and architectural context.
+12,q8_2,context-blindness;architectural-blindness,"Lacking a global view of the app and access to implementation strategies and task documentation, Gandalf tends to make suggestions that don't make sense."
+13,q8_2,context-blindness;business-rules-blindness,"Some observed limitations were the lack of deeper understanding of the project context and business rules, which can lead to generic or barely applicable suggestions."
+14,q8_2,context-blindness,Context limited to the changed code rather than the whole code base.
+15,q8_2,context-blindness;over-rigidity,"On small fixes -- since the customer service system, despite being over four years old, has never reached a stable moment because of constant improvements and new features -- there's a lot of intertwined code, and on small fixes the tool brings suggestions that don't stay confined to what was changed but extend to the file itself."
+16,q8_2,context-blindness;false-positives,"Reduced project context, leading to some flagged 'problems' that aren't necessarily problems in the context of this specific project/application."
+17,q8_2,context-blindness,"Context limitation, since it acts directly on the PR's git diff."
+1,q8_3,complex-business-logic;business-critical,Very specific situations involving choosing abstract paths depending on the context and criticality of the demand.
+2,q8_3,security-sensitive;complex-business-logic,I believe security-focused reviews and situations where I know I have a more complete picture of the behavior and impact than it does -- since it only sees the modified lines.
+3,q8_3,,Validations of dev/homologation configuration files where data isn't that sensitive and it still doesn't approve the PR.
+4,q8_3,business-critical;architectural-decisions,I never trust Gandalf's review.
+5,q8_3,complex-business-logic,"Extensive and complex demands. For these, the rest of the pipeline is essential (validation > QA tests > controlled integration (stage))."
+6,q8_3,,"I don't think there is one, ha ha."
+7,q8_3,,"In situations that require multiple validations, it ends up forgetting what it said before and contradicts itself."
+8,q8_3,legacy-tribal-knowledge;complex-business-logic,"Code reviews that depend on a broader task context. For example, modifying parts of the code that communicate with an old project or with larger structures that aren't ready yet and it flags them as wrong."
+9,q8_3,business-critical,I like using its help more as a backstop; I do the review normally and check whether I forgot anything by looking at its response -- I don't yet trust leaving the whole review on its own in any context.
+10,q8_3,,I don't see a point where it's untrustworthy; it's just good to always review its suggestions to see if they fit the context.
+11,q8_3,architectural-decisions;complex-business-logic,"Large reviews, with significant architectural changes or changes to sensitive business rules."
+12,q8_3,complex-business-logic;business-critical,"Integration with external APIs lacking clear documentation, high-complexity projects/tasks, especially in core system functions."
+13,q8_3,business-critical;security-sensitive;complex-business-logic,"I wouldn't trust Gandalf mainly in critical situations, such as changes involving sensitive business rules, financial impact, security (authentication, authorization, encryption), or customer data."
+14,q8_3,business-critical,"All situations (features, bugfix, hotfix, etc.)."
+15,q8_3,,I haven't yet faced such situations.
+16,q8_3,complex-business-logic,When the context is broader than what's implemented in code.
+17,q8_3,complex-business-logic;legacy-tribal-knowledge,"On fixes where it considered only the code in the PR, not the overall context; some pointed suggestions related to very specific projects, such as scripts."
+1,q8_4,repo-wide-context,Understanding the demand's context and identifying trade-offs to grasp why decisions were taken the way they were.
+2,q8_4,repo-wide-context,"Giving it access to a whole function and the call relationships of a complete flow, if possible. Also, less text and more objectivity."
+3,q8_4,human-feedback-loop;learning-from-history,"Have a simpler-to-pronounce name or a different command to invoke it in pull requests ('/review', '/ask'). I'd remove the fluff about the character behind the name, since it makes the recommendations tedious to read; keep it objective and technical. I'd also like a weekly statistical and descriptive report on the team's PRs to understand the most cited problems and better guide the team."
+4,q8_4,repo-wide-context;language-domain-config,"Per-project specialization. Gandalf doesn't have enough context for code review; it needs to 'understand' what is being analyzed -- seeing the 'git diff' is not enough. It must 'know' what each layer of the project does, 'know' the 'utils' and 'oops' packages, have basic 'understanding' of business rules and access to the PR description and the Jira task to 'understand' what it is analyzing."
+5,q8_4,language-domain-config,"Make the indications more objective, reducing the character-style language, since in some cases it becomes ambiguous about the real intent."
+6,q8_4,language-domain-config,I think it 'hallucinates' a bit only on the character; the texts end up too long when it makes many allusions to the character's universe.
+7,q8_4,learning-from-history,"Keep what it did on previous PRs. In situations requiring multiple validations, it ends up forgetting what it said before and contradicts itself."
+8,q8_4,repo-wide-context,Also capture the intent information of a modification or of a new project.
+9,q8_4,human-feedback-loop;learning-from-history,"Have an interactive flow where, after errors are fixed, it could re-validate the PR, since on long PRs it ends up limited in how many errors it can catch; once it validates the shown errors, doing another pass to validate the fix and check that nothing else slipped would be ideal."
+10,q8_4,repo-wide-context,"Even if it only takes the PR context, having a better understanding of the block where the change was applied would be interesting."
+11,q8_4,repo-wide-context;language-domain-config,"Change its logic to have the whole application context, also providing it with specific business rules for the company and projects."
+12,q8_4,repo-wide-context,Integration with external documentation.
+13,q8_4,repo-wide-context;language-domain-config,"To make Gandalf more useful in industrial contexts, the main evolution should be in understanding the project's context and business rules, ensuring more precise suggestions aligned with the system's reality."
+14,q8_4,repo-wide-context;language-domain-config,"In doubtful cases, not be limited to the diff context generated by the PR but rather the entire code base. Also, have a stronger basis of conventions for the type of code being changed (backend, frontend, for example)."
+15,q8_4,,"In my view, the way it is today meets what I need."
+16,q8_4,language-domain-config;repo-wide-context,"Create an individual instance for each context, trained with the information of that context."
+17,q8_4,repo-wide-context;learning-from-history;human-feedback-loop,"Wider analysis context and integration of long-term tracking, with per-developer logs, suggestions and feedback based on identified flaws in the process, as well as more effective and specialized technical-debt management."
+1,q8_5,would-use-with-double-review,"Yes, because it helps identify things that humans may sometimes miss, without replacing the user. It is a review facilitator, not a substitute."
+2,q8_5,would-use-with-double-review,"Yes. As I said before, despite its limitations, many things that go unnoticed are caught by it, as well as keeping a linear flow with clean-code standards, which are very important."
+3,q8_5,would-use-as-first-pass,"Yes, because it's good at validating small potential problems that can occur in typed languages where the developer trusts that 'it compiled' then it works in production -- where a null-pointer issue could crash the application."
+4,q8_5,would-not-use,"No; currently, Gandalf looks more like a poorly configured linter than a code review agent."
+5,q8_5,would-use-as-first-pass,"Yes, it enables agility in identifying critical errors before moving on in the delivery pipeline."
+6,q8_5,would-use-as-first-pass,"Yes, I believe there's no negative impact."
+7,q8_5,would-use-as-first-pass,It helps prevent small errors.
+8,q8_5,conditional-on-improvements,"Yes, for pointed reviews on smaller structures."
+9,q8_5,would-use-with-double-review,"Yes, it has great improvement suggestions, and on points you do automatically out of habit, it makes you rethink whether it's the best idea, also preventing technical debt from going unnoticed."
+10,q8_5,would-use-as-first-pass,Yes; initially it doesn't need to be a blocking review (failing it doesn't block the merge); initially it can be used to show improvements and possible errors the programmer let slip.
+11,q8_5,would-use-with-double-review;conditional-on-improvements,"Yes, because it's an auxiliary tool to ensure quality of the products and projects developed, even though Gandalf isn't yet in a mature/complete stage."
+12,q8_5,would-use-with-double-review,"Yes, but not without a human reviewer supervising the same PRs. In my view Gandalf serves to catch errors humans missed, mostly at the file or at most task level. Large and complex projects still need humans who understand the rules, concepts, and decisions."
+13,q8_5,would-use-with-double-review,"Sort of. Although Gandalf was designed to assist with code review, in critical projects extra care is needed. It's not advisable to rely 100% on Gandalf's review; human validation is essential to ensure quality, security, and adherence to business rules."
+14,q8_5,would-use-as-first-pass,"Yes, because it helps the project development cycle, both supporting reviewers and the PR author in identifying patterns/errors that go against the declarations/instructions provided to the review model."
+15,q8_5,would-use-as-first-pass,"Yes, I would use it; it manages to bring up points that would go unnoticed during review, especially on PRs with a larger number of files."
+16,q8_5,would-use-as-first-pass,"Yes, to avoid simple errors that may go unnoticed by other people."
+17,q8_5,would-use-as-first-pass,"Yes, because it greatly helps detect problems that would not be as easily identified by human reviewers. It also assists reviewers, contributing positively to the review process."
