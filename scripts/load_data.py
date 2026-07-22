@@ -1,18 +1,12 @@
 """Phase 0 - load and normalize.
 
-Reads the raw questionnaire export, discards Q2.1 (system name), normalizes
-Q2.3 (project purpose) into a controlled English vocabulary
-(``system_domain``), renames columns to short keys, and returns the canonical
-in-memory dataframe consumed by the rest of the pipeline.
+Reads ``data/raw_responses.xlsx`` (sheet "Respostas ao formulário 1"),
+discards Q2.1 (system name), normalizes Q2.3 (purpose) into a controlled
+English vocabulary (``system_domain``), renames columns to short keys, and
+returns the canonical in-memory dataframe consumed by the rest of the
+pipeline.
 
-The raw responses file is read-only. No intermediate file is written.
-
-Note on raw data availability: the survey was administered in Portuguese,
-and the raw responses file is not redistributed in this replication package
-to preserve participant confidentiality. The aggregated artifacts in
-``tables/`` and ``figures/`` reproduce all numbers reported in the
-manuscript without requiring access to the raw file. This script is shipped
-as documentation of the analytical methodology.
+The raw Excel file is read-only. No intermediate file is written.
 """
 
 from __future__ import annotations
@@ -24,7 +18,7 @@ import pandas as pd
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 EXCEL_PATH = PROJECT_ROOT / "data" / "raw_responses.xlsx"
-SHEET_NAME = "responses"
+SHEET_NAME = "Respostas ao formulário 1"
 
 COLUMN_RENAME_ORDER = [
     "timestamp",
@@ -39,10 +33,9 @@ COLUMN_RENAME_ORDER = [
     "q8_1", "q8_2", "q8_3", "q8_4", "q8_5",
 ]
 
-# Q2.3 is collected as free text in the original survey language and mapped
-# here to a controlled English domain vocabulary. The dictionary is built
-# from the 17 known responses; an unknown answer aborts the pipeline so the
-# curator can extend the vocabulary explicitly.
+# Q2.3 free text (Portuguese) -> controlled English domain. Built from the
+# 17 known responses; abort if a new response is encountered, so the curator
+# can inspect and extend the dictionary explicitly.
 Q2_3_TO_DOMAIN: dict[str, str] = {
     "atendimento ao cliente": "customer service",
     "provisionamento de dispositivos": "device provisioning",
@@ -59,12 +52,6 @@ Q2_3_TO_DOMAIN: dict[str, str] = {
     "vendas": "sales",
     "crm de atendimento ao cliente": "crm",
 }
-
-# Strings accepted as explicit positive consent in the raw export. The raw
-# consent answers are kept in their original survey language; the comparison
-# is case-insensitive and tolerates a range of common positive tokens so the
-# pipeline does not require post-hoc translation of the consent column.
-POSITIVE_CONSENT_VALUES = {"sim", "yes", "y", "true", "1"}
 
 ALLOWED_DOMAINS = {
     "customer service",
@@ -113,44 +100,39 @@ def load_responses() -> pd.DataFrame:
 
     Columns:
         timestamp, consent, q1_1..q1_4, q2_2, q2_3, q2_4..q2_6,
-        q3_1..q7_4 (Likert items, original survey language),
-        q8_1..q8_5 (open-ended responses, original survey language),
-        respondent_id (1..17), system_domain (controlled English vocabulary).
+        q3_1..q7_4 (Likert text, PT), q8_1..q8_5 (open text, PT),
+        respondent_id (1..17), system_domain (controlled English).
 
-    Q2.1 (system name) is dropped entirely on load and never re-exposed by
-    ``load_responses()``. The original Q2.3 free text is kept solely for
-    auditing; downstream artifacts must use ``system_domain``.
+    Q2.1 is dropped entirely. The original Q2.3 text is kept solely for
+    auditing inside the REPORT; public artifacts must use ``system_domain``.
     """
     if not EXCEL_PATH.exists():
         raise FileNotFoundError(
-            "Raw responses file not found: "
-            f"{EXCEL_PATH}. The raw file is not redistributed in this "
-            "replication package; aggregated artifacts in ``tables/`` and "
-            "``figures/`` reproduce all reported numbers without it."
+            f"Raw questionnaire file not found: {EXCEL_PATH}"
         )
 
     df = pd.read_excel(EXCEL_PATH, sheet_name=SHEET_NAME)
     if df.shape[1] != len(COLUMN_RENAME_ORDER):
         raise ValueError(
-            "Unexpected column count in raw export: "
+            "Unexpected column count in raw Excel: "
             f"got {df.shape[1]}, expected {len(COLUMN_RENAME_ORDER)}"
         )
     df.columns = COLUMN_RENAME_ORDER
 
-    df = df[
-        df["consent"].astype(str).str.strip().str.lower().isin(POSITIVE_CONSENT_VALUES)
-    ].copy()
+    df = df[df["consent"].astype(str).str.strip().str.lower() == "sim"].copy()
     df = df.reset_index(drop=True)
     df["respondent_id"] = df.index + 1
 
     df["system_domain"] = df["q2_3"].astype(str).apply(map_system_domain)
 
+    # Q2.1 (system name) is dropped from the working dataframe. It is
+    # intentionally never re-exposed by load_responses().
     df = df.drop(columns=["q2_1"])
 
     expected_n = 17
     if len(df) != expected_n:
         raise ValueError(
-            f"Expected N={expected_n} valid responses; got {len(df)}."
+            f"Expected N={expected_n} valid responses (consent=Sim); got {len(df)}."
         )
 
     final_cols = (

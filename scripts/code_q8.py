@@ -15,6 +15,7 @@ respondent who declared no perceived limitation).
 
 from __future__ import annotations
 
+import re
 from pathlib import Path
 
 import pandas as pd
@@ -733,6 +734,36 @@ RESPONDENT_CODES: dict[tuple[int, str], dict[str, object]] = {
     },
 }
 
+#: Post-resolution code assignments. All 85 cells were independently re-coded
+#: blind to ``RESPONDENT_CODES`` by two additional coders (see
+#: ``scripts/irr_q8.py``); divergences were resolved by 2-of-3
+#: majority vote, with divergent cells discussed against the code book
+#: definitions (cell-by-cell provenance in ``irr/final_codes.csv``).
+#: Cells absent from this mapping keep their ``RESPONDENT_CODES`` entry.
+FINAL_CODE_OVERRIDES: dict[tuple[int, str], list[str]] = {
+    (1, "q8_2"): ["business-rules-blindness"],
+    (10, "q8_2"): ["false-positives"],
+    (16, "q8_2"): ["context-blindness"],
+    (1, "q8_3"): ["business-critical"],
+    (2, "q8_3"): ["security-sensitive"],
+    (4, "q8_3"): [],
+    (9, "q8_3"): [],
+    (12, "q8_3"): ["complex-business-logic"],
+    (14, "q8_3"): [],
+    (17, "q8_3"): ["complex-business-logic"],
+    (11, "q8_1"): [],
+    (14, "q8_1"): ["unseen-issue-detection"],
+    (3, "q8_4"): ["human-feedback-loop"],
+    (6, "q8_4"): [],
+    (9, "q8_4"): ["human-feedback-loop"],
+    (16, "q8_4"): ["language-domain-config"],
+    (1, "q8_5"): ["would-use-as-first-pass", "would-use-with-double-review"],
+    (2, "q8_5"): ["would-use-as-first-pass"],
+    (9, "q8_5"): ["would-use-as-first-pass"],
+    (11, "q8_5"): ["conditional-on-improvements"],
+    (17, "q8_5"): ["would-use-as-first-pass", "would-use-with-double-review"],
+}
+
 
 def _validate_codebook() -> None:
     for (rid, q), entry in RESPONDENT_CODES.items():
@@ -750,6 +781,39 @@ def _validate_codebook() -> None:
                 raise ValueError(
                     f"({rid},{q}): code {c!r} not in codebook for {q}"
                 )
+    for (rid, q), codes in FINAL_CODE_OVERRIDES.items():
+        if (rid, q) not in RESPONDENT_CODES:
+            raise ValueError(f"Override for unknown cell ({rid},{q})")
+        if len(codes) > MAX_CODES_PER_CELL:
+            raise ValueError(
+                f"({rid},{q}): override exceeds "
+                f"MAX_CODES_PER_CELL={MAX_CODES_PER_CELL}"
+            )
+        for c in codes:
+            if c not in Q8_CODEBOOK[q]:
+                raise ValueError(
+                    f"({rid},{q}): override code {c!r} not in codebook for {q}"
+                )
+
+
+#: Internal system names must not circulate in public artifacts; each name is
+#: replaced in the raw PT free text by a placeholder from the same controlled
+#: vocabulary used for ``system_domain`` in ``load_data.py``. The mapping
+#: itself is sensitive (it contains the real names), so it lives in the
+#: local-only module ``sensitive_names.py``, which is not distributed in the
+#: replication package; without it, no replacement is applied (the raw PT
+#: texts are not distributed either, so the public pipeline is unaffected).
+try:
+    from sensitive_names import SENSITIVE_NAME_REPLACEMENTS
+except ImportError:
+    SENSITIVE_NAME_REPLACEMENTS: dict[str, str] = {}
+
+
+def _sanitize_free_text(text: str) -> str:
+    out = text
+    for name, placeholder in SENSITIVE_NAME_REPLACEMENTS.items():
+        out = re.sub(name, placeholder, out, flags=re.IGNORECASE)
+    return out
 
 
 def build_q8_codes(df: pd.DataFrame) -> pd.DataFrame:
@@ -757,12 +821,8 @@ def build_q8_codes(df: pd.DataFrame) -> pd.DataFrame:
     English translations into a long-format dataframe.
 
     Output columns:
-        respondent_id, question (q8_1..q8_5), codes (list[str]),
-        translation_en.
-
-    The original-language source text is intentionally not exported in this
-    replication package: only the codes assigned by the curator and the
-    English translation used in the manuscript are emitted.
+        respondent_id, question (q8_1..q8_5), original_text_pt,
+        codes (list[str]), translation_en.
 
     Empty-code rows are kept (they document responses that did not match
     any code, e.g. respondents who declared no perceived limitation).
@@ -781,22 +841,24 @@ def build_q8_codes(df: pd.DataFrame) -> pd.DataFrame:
                 raise ValueError(
                     f"Missing RESPONDENT_CODES entry for ({rid}, {q})"
                 )
+            codes = FINAL_CODE_OVERRIDES.get((rid, q), entry["codes"])
             rows.append(
                 {
                     "respondent_id": rid,
                     "question": q,
-                    "codes": list(entry["codes"]),
+                    "original_text_pt": _sanitize_free_text(str(raw)),
+                    "codes": list(codes),
                     "translation_en": entry["translation_en"],
                 }
             )
     out = pd.DataFrame(rows, columns=[
-        "respondent_id", "question", "codes", "translation_en",
+        "respondent_id", "question", "original_text_pt", "codes", "translation_en",
     ])
     return out
 
 
 def write_q8_codes_csv(df_q8: pd.DataFrame, path: Path | None = None) -> Path:
-    """Write the long-format Q8 codes table to ``analysis/tables/q8_codes.csv``.
+    """Write the long-format Q8 codes table to ``tables/q8_codes.csv``.
 
     The ``codes`` column is serialized as a semicolon-separated string for
     auditability in plain CSV. An empty cell means no code was assigned.

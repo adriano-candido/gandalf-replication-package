@@ -1,0 +1,20 @@
+group,metric,value
+Coverage,PRs reviewed (Gandalf invoked),603
+Coverage,Repositories covered,38
+Coverage,PRs per month (Jan / Feb / Mar / Apr),121 / 131 / 139 / 212
+Coverage,PRs excluded (no complete review),24
+Coverage,PRs analyzed (at least one verdict),579
+Coverage,Review cycles parsed / without a recognizable verdict,822 / 39
+Verdicts (review events),Total verdict events,783
+Verdicts (review events),Approved (no reservations),147
+Verdicts (review events),Approved with reservations,360
+Verdicts (review events),Not approved,276
+Final verdict per PR,Approved (no reservations),95
+Final verdict per PR,Approved with reservations,302
+Final verdict per PR,Not approved,182
+Re-review cycle,PRs with more than one review cycle,100 (17.3%)
+Re-review cycle,Verdict improved after re-review,41
+Re-review cycle,Verdict regressed after re-review,12
+Re-review cycle,Verdict unchanged after re-review,47
+Invocation mode,Automatic (PR opened against the default branch),418 (69.3%)
+Invocation mode,Manual (developer command),185 (30.7%)

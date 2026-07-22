@@ -1,20 +1,20 @@
-item,label,n,median,mean,sd,pct_agree
-q3_1,PEOU1 - Easy to learn in the review flow,17,5.0,4.53,0.62,94.1%
-q3_2,PEOU2 - Interaction is clear and understandable,17,4.0,3.88,1.22,76.5%
-q3_3,PEOU3 - Requires little extra effort during review,17,4.0,3.88,1.22,70.6%
-q3_4,PEOU4 - Easy CI/CD integration,17,5.0,4.41,0.87,88.2%
-q4_1,PU1 - Surfaces issues missed by humans,17,5.0,4.29,1.21,82.4%
-q4_2,PU2 - Suggestions improve review quality,17,4.0,4.12,0.93,94.1%
-q4_3,PU3 - Improves architectural code quality,17,4.0,3.53,1.33,52.9%
-q4_4,PU4 - Reduces cognitive load during review,17,4.0,3.71,1.26,70.6%
-q4_5,PU5 - Accelerates the review cycle,17,4.0,3.94,1.25,76.5%
-q5_1,TR1 - I trusted Gandalf's recommendations,17,4.0,3.82,0.95,76.5%
-q5_2,TR2 - Suggestions were technically correct,17,4.0,4.00,1.12,82.4%
-q5_3,TR3 - I felt the need to validate manually,17,4.0,3.82,0.95,70.6%
-q6_1,BI1 - Would accept continued use in workflow,17,5.0,4.24,1.15,76.5%
-q6_2,BI2 - Intend to keep using whenever possible,17,5.0,4.35,1.11,82.4%
-q6_3,BI3 - Would recommend to other teams,17,5.0,4.53,1.01,94.1%
-q7_1,AI1 - Influenced architectural decisions,17,3.0,3.00,1.37,41.2%
-q7_2,AI2 - Encouraged architectural standardization,17,3.0,3.29,1.31,47.1%
-q7_3,AI3 - Helped team collaboration,17,4.0,3.94,1.14,76.5%
-q7_4,AI4 - Could reduce technical debt over time,17,4.0,3.88,1.27,70.6%
+item,label,median,mean,sd,pct_agree
+q3_1,PEOU1 - Easy to learn in the review flow,5.0,4.53,0.62,94.1%
+q3_2,PEOU2 - Interaction is clear and understandable,4.0,3.88,1.22,76.5%
+q3_3,PEOU3 - Requires little extra effort during review,4.0,3.88,1.22,70.6%
+q3_4,PEOU4 - Easy CI/CD integration,5.0,4.41,0.87,88.2%
+q4_1,PU1 - Surfaces issues missed by humans,5.0,4.29,1.21,82.4%
+q4_2,PU2 - Suggestions improve review quality,4.0,4.12,0.93,94.1%
+q4_3,PU3 - Improves architectural code quality,4.0,3.53,1.33,52.9%
+q4_4,PU4 - Reduces cognitive load during review,4.0,3.71,1.26,70.6%
+q4_5,PU5 - Accelerates the review cycle,4.0,3.94,1.25,76.5%
+q5_1,TR1 - I trusted Gandalf's recommendations,4.0,3.82,0.95,76.5%
+q5_2,TR2 - Suggestions were technically correct,4.0,4.00,1.12,82.4%
+q5_3,VAL1 - I felt the need to validate manually,4.0,3.82,0.95,70.6%
+q6_1,BI1 - Would accept continued use in workflow,5.0,4.24,1.15,76.5%
+q6_2,BI2 - Intend to keep using whenever possible,5.0,4.35,1.11,82.4%
+q6_3,BI3 - Would recommend to other teams,5.0,4.53,1.01,94.1%
+q7_1,AI1 - Influenced architectural decisions,3.0,3.00,1.37,41.2%
+q7_2,AI2 - Encouraged architectural standardization,3.0,3.29,1.31,47.1%
+q7_3,AI3 - Helped team collaboration,4.0,3.94,1.14,76.5%
+q7_4,AI4 - Could reduce technical debt over time,4.0,3.88,1.27,70.6%

@@ -1,6 +1,6 @@
-construct,label,k_items,alpha
-PEOU,Perceived Ease of Use,4,0.586
-PU,Perceived Usefulness,5,0.921
-Trust,Trust,3,0.794
-BI,Behavioral Intention,3,0.963
-ArchImpact,Architectural Impact,4,0.876
+construct,label,k_items,alpha,mean_inter_item_r,spearman_brown
+PEOU,Perceived Ease of Use,4,0.586,0.279,0.608
+PU,Perceived Usefulness,5,0.921,0.709,0.924
+Trust,Trust,2,0.860,0.764,0.866
+BI,Behavioral Intention,3,0.963,0.901,0.965
+ArchImpact,Architectural Impact,4,0.876,0.644,0.879

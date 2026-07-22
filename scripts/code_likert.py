@@ -2,9 +2,10 @@
 
 Applies a single deterministic mapping to every Likert item across the
 PEOU, PU, Trust, BI and Architectural Impact constructs (19 items total).
-Adds a reverse-coded mirror ``q5_3_reverse = 6 - q5_3`` used by the Trust
-index and Cronbach's alpha. Q5.3 is kept on its original scale for the
-Trust x Manual Validation quadrant.
+Q5.3 (need for manual validation; reverse-worded in the original
+instrument) is not aggregated into any construct: it is analyzed as a
+separate validation-behavior measure, on its original scale, and feeds
+the Trust x Manual Validation quadrant.
 """
 
 from __future__ import annotations
@@ -30,12 +31,17 @@ LIKERT_ITEMS: list[str] = [
 CONSTRUCTS: dict[str, list[str]] = {
     "PEOU": ["q3_1", "q3_2", "q3_3", "q3_4"],
     "PU": ["q4_1", "q4_2", "q4_3", "q4_4", "q4_5"],
-    # Trust uses Q5.3 reverse-coded; the original Q5.3 is preserved for the
-    # 2x2 quadrant figure.
-    "Trust": ["q5_1", "q5_2", "q5_3_reverse"],
+    # Q5.3 is deliberately excluded: it measures validation behavior, not
+    # declared trust, and is reported as a separate single-item measure.
+    "Trust": ["q5_1", "q5_2"],
     "BI": ["q6_1", "q6_2", "q6_3"],
     "ArchImpact": ["q7_1", "q7_2", "q7_3", "q7_4"],
 }
+
+# Single-item measure analyzed separately from the constructs above:
+# need for manual validation (kept on its original 1..5 scale; feeds the
+# Q5.1 x Q5.3 quadrant).
+VALIDATION_ITEM: str = "q5_3"
 
 CONSTRUCT_LABELS: dict[str, str] = {
     "PEOU": "Perceived Ease of Use",
@@ -47,8 +53,8 @@ CONSTRUCT_LABELS: dict[str, str] = {
 
 
 def code_likert(df: pd.DataFrame) -> pd.DataFrame:
-    """Return a copy of ``df`` with all Likert items coded to 1..5 plus
-    ``q5_3_reverse``. Aborts on any unmapped value.
+    """Return a copy of ``df`` with all Likert items coded to 1..5.
+    Aborts on any unmapped value.
     """
     out = df.copy()
     for col in LIKERT_ITEMS:
@@ -60,7 +66,6 @@ def code_likert(df: pd.DataFrame) -> pd.DataFrame:
                 f"Unmapped Likert value(s) in {col}: {sorted(unmapped)!r}"
             )
         out[col] = out[col].map(LIKERT_MAP).astype("Int64")
-    out["q5_3_reverse"] = (6 - out["q5_3"]).astype("Int64")
     return out
 
 
@@ -74,7 +79,8 @@ if __name__ == "__main__":
     from load_data import load_responses
 
     df = code_likert(load_responses())
-    print(df[LIKERT_ITEMS + ["q5_3_reverse"]].head().to_string())
+    print(df[LIKERT_ITEMS].head().to_string())
     print()
     for c in CONSTRUCTS:
         print(f"{c} mean: {construct_score(df, c).mean():.3f}")
+    print(f"Validation (q5_3) mean: {df[VALIDATION_ITEM].astype(float).mean():.3f}")

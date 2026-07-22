@@ -1,4 +1,4 @@
-category,level,n,pct
+Category,Level,n,pct
 Involvement (Q2.2),Low,3,17.6%
 Involvement (Q2.2),Medium,3,17.6%
 Involvement (Q2.2),High,11,64.7%
@@ -12,7 +12,7 @@ Team size (Q2.6),1-5 people,9,52.9%
 Team size (Q2.6),6-10 people,6,35.3%
 Team size (Q2.6),>20 people,2,11.8%
 "System domain (Q2.3, controlled)",billing,2,11.8%
-"System domain (Q2.3, controlled)",crm,2,11.8%
+"System domain (Q2.3, controlled)",CRM,2,11.8%
 "System domain (Q2.3, controlled)",customer service,8,47.1%
 "System domain (Q2.3, controlled)",data engineering,1,5.9%
 "System domain (Q2.3, controlled)",device provisioning,2,11.8%

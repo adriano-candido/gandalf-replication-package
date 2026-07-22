@@ -4,6 +4,7 @@ message: >-
   If you use this package, please cite both the associated manuscript and
   this software artifact.
 type: software
+version: "2.0.0"
 authors:
   - family-names: Candido
     given-names: Adriano
@@ -12,8 +13,10 @@ abstract: >-
   Replication package for an empirical study on developer perceptions of
   Gandalf, an LLM-based automated code-review agent that operates on GitHub
   pull requests. Includes the analytical pipeline (scripts), aggregated
-  quantitative artifacts (tables, figures, Cronbach's alpha) and thematic
-  codes assigned to the open-ended responses, sufficient to reproduce every
+  quantitative artifacts (tables, figures, Cronbach's alpha), thematic
+  codes assigned to the open-ended responses, inter-rater reliability
+  artifacts for the thematic coding, and descriptive deployment aggregates,
+  sufficient to reproduce every
   quantitative claim and every figure reported in the manuscript.
 keywords:
   - empirical software engineering

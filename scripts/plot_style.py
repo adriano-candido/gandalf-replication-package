@@ -72,7 +72,7 @@ def configure() -> None:
 
 
 def save_figure(fig, basename: str, *, tight: bool = True) -> tuple[Path, Path]:
-    """Save ``fig`` as both PDF and PNG into ``analysis/figures/``."""
+    """Save ``fig`` as both PDF and PNG into ``figures/``."""
     FIGURES_DIR.mkdir(parents=True, exist_ok=True)
     if tight:
         fig.tight_layout()
